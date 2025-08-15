@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Gypsum Ceiling Projects — Planner</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js" defer></script>
+  <script src="utils.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="planner">
+  <header class="app-header">
+    <h1>Modern Gypsum Ceiling Projects</h1>
+    <nav class="header-actions">
+      <a class="btn btn-secondary" href="dashboard.html">Dashboard</a>
+      <button id="btn-download" class="btn btn-primary">Download Page</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="project-management" class="card row wrap gap-sm align-center">
+      <label for="project-select" class="label-strong">Select Project:</label>
+      <select id="project-select" class="input"></select>
+      <button id="btn-new-project" class="btn btn-primary">New Project</button>
+      <button id="btn-delete-project" class="btn btn-danger">Delete Project</button>
+    </section>
+
+    <section id="areas-container"></section>
+
+    <div class="row gap-sm">
+      <button id="btn-add-area" class="btn btn-secondary">Add New Area</button>
+    </div>
+
+    <section id="view-switcher" class="row gap-sm m-t">
+      <button id="btn-gantt-view" class="tab active">Gantt View</button>
+      <button id="btn-legend-view" class="tab">Legend View</button>
+    </section>
+
+    <section id="legend-container" class="card hidden">
+      <h2>Team Legend &amp; Colors</h2>
+      <ul id="team-legend-list" class="legend-list"></ul>
+      <button id="btn-add-team" class="btn btn-secondary">Add New Team</button>
+    </section>
+
+    <section id="gantt-planner" class="card m-t"></section>
+  </main>
+
+  <footer class="app-footer">© Modern Gypsum Ceiling Projects</footer>
+</body>
+</html>

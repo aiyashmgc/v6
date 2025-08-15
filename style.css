@@ -1,0 +1,142 @@
+/* ===== Modern Gypsum Ceiling Projects — Global Styles ===== */
+:root{
+  --primary:#0b77e3;
+  --primary-700:#0a63bd;
+  --secondary:#14a1a7;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --danger:#e53935;
+  --warn:#f59e0b;
+
+  --team-gypsum:#1abc9c;
+  --team-paint:#f39c12;
+  --team-ac:#3498db;
+  --team-wiring:#9b59b6;
+  --team-plumbing:#e67e22;
+  --team-other:#7f8c8d;
+
+  --day-width:40px; /* gantt scale */
+  --visible-days:14;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, Apple Color Emoji, Segoe UI Emoji;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex; flex-direction:column;
+}
+
+/* header */
+.app-header{
+  background:var(--primary);
+  color:#fff;
+  padding:16px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+.app-header h1{margin:0;font-size:1.4rem;letter-spacing:.3px}
+.header-actions{display:flex; gap:10px; align-items:center}
+
+.container{width:min(1200px, 94vw); margin:18px auto; flex:1;}
+
+/* footer */
+.app-footer{padding:14px 20px; color:var(--muted); text-align:center}
+
+/* buttons & inputs */
+.btn{border:none; border-radius:10px; padding:10px 14px; font-weight:700; cursor:pointer}
+.btn-primary{background:var(--primary); color:#fff}
+.btn-primary:hover{background:var(--primary-700)}
+.btn-secondary{background:#374151; color:#fff}
+.btn-secondary:hover{background:#111827}
+.btn-danger{background:var(--danger); color:#fff}
+.btn-danger:hover{filter:brightness(.92)}
+.input, select{padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:.95rem}
+
+/* layout helpers */
+.row{display:flex}
+.wrap{flex-wrap:wrap}
+.align-center{align-items:center}
+.gap-sm{gap:10px}
+.m-t{margin-top:14px}
+
+/* card */
+.card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; box-shadow:0 4px 20px rgba(0,0,0,.05)}
+
+/* tabs */
+.tab{flex:1; background:#e5edf9; border-radius:10px; padding:10px; font-weight:700; border:1px solid #c9dbfb}
+.tab.active{background:var(--primary); color:#fff}
+
+/* legend */
+.legend-list{list-style:none; margin:0; padding:0; max-height:320px; overflow:auto}
+.legend-list li{display:flex; align-items:center; gap:10px; margin:8px 0}
+.legend-list input[type=color]{width:32px;height:32px;border:none;background:transparent}
+.legend-list input[type=text]{flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:8px}
+
+/* areas */
+.area{margin:12px 0; padding:12px; background:#f9fbff; border:1px dashed var(--border); border-radius:10px}
+.area-header{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.area-name{font-size:1.1rem; font-weight:700; border:none; border-bottom:2px solid var(--primary); background:transparent; width:70%}
+.area-name:focus{outline:none; border-color:var(--primary-700)}
+.task-list{width:100%; border-collapse:collapse; margin-top:8px}
+.task-list thead tr{background:var(--primary); color:#fff}
+.task-list th, .task-list td{border:1px solid var(--border); padding:8px}
+.task-list td input[type=text], .task-list td select, .task-list td input[type=date]{width:100%}
+.delete-task{padding:6px 10px; border-radius:8px}
+
+/* ===== Gantt / Timeline ===== */
+.gantt{
+  overflow:auto;
+  white-space:nowrap;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:0;
+  /* show first N days; JS will add label width */
+  max-width: 100%;
+}
+.gantt._limit{
+  /* width limited dynamically by JS for first visible days */
+  margin-top: 0;
+}
+.gantt-head{position:sticky; top:0; z-index:3; background:#f8fbff; border-bottom:2px solid var(--primary)}
+.gantt-months, .gantt-days{display:flex; align-items:center}
+.gantt-months{font-weight:800; color:#0f172a; border-bottom:1px solid #dbeafe}
+.gantt-days{background:#f0f6ff}
+.gantt-label{min-width:180px; padding:8px; font-weight:800; color:var(--primary); flex-shrink:0; background:transparent}
+.gcell{width:var(--day-width); text-align:center; border-left:1px dotted #cbd5e1; color:#334155; flex-shrink:0; padding:6px 0; font-weight:700}
+.gmonth{display:flex; align-items:center; justify-content:center; border-left:1px solid #dbeafe; padding:6px 0; flex-shrink:0}
+
+.gantt-row{display:flex; align-items:stretch; min-height:56px; position:relative}
+.gantt-canvas{position:relative; height:56px; flex:1; border-left:1px solid var(--border)}
+.gantt-bar{position:absolute; top:10px; height:28px; border-radius:8px; color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; padding:0 6px; overflow:hidden}
+.gantt-bar::after{content:""; position:absolute; inset:0; border-radius:8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08)}
+
+.overlap-lane{position:absolute; left:0; right:0; height:8px; top:36px; pointer-events:none}
+.overlap-cell{position:absolute; top:0; height:8px; display:flex; overflow:hidden; border-radius:4px; border:1px solid rgba(0,0,0,.06)}
+.overlap-swatch{flex:1}
+
+/* dashboard timeline */
+.team-calendar{margin:14px 0}
+.team-calendar h2{margin:6px 4px 10px; color:#0f172a}
+.timeline{background:#fff; border:1px solid var(--border); border-radius:12px; padding:0; overflow:auto}
+
+/* utilities */
+.hidden{display:none !important}
+.label-strong{font-weight:700}
+
+/* mobile */
+@media (max-width: 840px){
+  .gantt-label{min-width:150px}
+  :root{ --day-width:34px; --visible-days:14 }
+}
+@media (max-width: 480px){
+  .header-actions{flex-wrap:wrap}
+  .gantt-label{min-width:140px}
+  :root{ --day-width:30px; --visible-days:7 }
+}
